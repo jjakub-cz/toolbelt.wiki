@@ -17,6 +17,8 @@ Rychlý `docker` commands cheatsheet.
 
 ## Logy
 
+* kompletní logy z kontejneru:
+  * `docker logs <container-name>` nebo alternativně s `-f` (=follow) `docker logs -f <container-name>`
 * error.log:
   * `docker logs -f <container-name> 1>/dev/null`
 * access.log:
