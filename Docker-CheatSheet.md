@@ -31,3 +31,12 @@ Rychlý `docker` commands cheatsheet.
 * watch nad systémovými metrikami "zevnitř" (pokud jsou, mohou být jinde):
   * `watch -n1 "docker exec <container-name> cat /sys/fs/cgroup/memory.stat"`
   * `watch -n1 "docker exec <container-name> cat /sys/fs/cgroup/cpu.stat"`
+
+## Danger zone
+
+Následující příkazy mohou (MAJÍ!!!) destruktivní charakter. Čistí systém od **nepoužívaných** věcí:
+* `docker image prune`
+* `docker container prune`
+* `docker volume prune` - **VYSOCE NEBEZPEČNÉ !!!**
+* `docker network prune`
+* `docker builder prune`
