@@ -10,6 +10,7 @@ Rychlý `docker` commands cheatsheet.
 * images:
   * 'docker image ls' - seznam všech image v systému
 * ostatní:
+  * `docker <image|container|volume|network> ls` - seznam
   * `docker <image|container|volume|network> inspect <name*>` - inspekce
   * `docker system df` - statistiky dockeru
 
@@ -31,6 +32,22 @@ Rychlý `docker` commands cheatsheet.
 * watch nad systémovými metrikami "zevnitř" (pokud jsou, mohou být jinde):
   * `watch -n1 "docker exec <container-name> cat /sys/fs/cgroup/memory.stat"`
   * `watch -n1 "docker exec <container-name> cat /sys/fs/cgroup/cpu.stat"`
+
+## Inside kontejner
+
+Následujícím příkazem "vstoupíme" do běžícího kontejneru k případné inspekci "vnitřku":
+
+`docker exec -ti <container-name> /bin/bash`
+
+> Pokud v daném kontejneru není k dispozici `/bin/bash` tak můžeme využít klasický `sh` (=shell)
+
+> Pozor, kontejnery jsou stateless = provedené změn **nepřežijí** restart kontejneru!
+
+## BusyBox
+
+> Jedná se o jednoduchý image, který poskytuje mnoho basic toolů pro debug, například komunikace mezi kontejnery na stejné síti apod. (curl třeba)
+
+`docker run -it --rm busybox`
 
 ## Danger zone
 
