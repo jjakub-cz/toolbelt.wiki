@@ -25,6 +25,42 @@ Rychlý `docker` commands cheatsheet.
 
 > Záleží na tom, kam aplikace loguje (stdout vs stderr).
 
+### Exit code / restart loop / Out Of Memory
+
+**Exit code**
+
+`docker inspect -f '{{.State.ExitCode}}' <container-name>`
+
+**Obvykle**:
+* `0` = korektní ukončení (ale v produkci „korektní exit“ často stejně problém)
+* `1` = obecná chyba (config, runtime error, missing env, špatný argument)
+* `126` = příkaz existuje, ale nejde spustit (permissions)
+* `127` = command not found (špatný entrypoint/cmd)
+* `137` = SIGKILL (často OOM kill, ale může být i ruční kill)
+* `139` = segfault
+
+**Restart loop**
+
+* pohled přes _compose stack_
+  ```bash
+  docker compose ps
+  docker compose logs --tail 200
+  ```
+* pohled přes  docker
+  ```bash
+  docker ps -a --no-trunc
+  docker inspect -f '{{.State.Status}} {{.RestartCount}} {{.State.ExitCode}}' <container>
+  ```
+
+**OOM (Out Of Memory)**
+
+```bash
+docker inspect -f '{{.State.OOMKilled}}' <container>
+```
+
+Často pak `ExitCode 137` + `OOMKilled true`. Prověřit limity pro kontejner a logy.
+
+
 ## Composing
 
 Zpravidla provoz docker kontejnerů je řízen pres `compose` soubory. Zde výčet toho nejrelevantnějšího.
