@@ -3,18 +3,16 @@ Rychlý `docker` commands cheatsheet.
 ## Basic
 
 * kontejnery:
-  * `docker ps` - seznam POUZE běžíchc kontejnerů
+  * `docker ps` - seznam POUZE běžících kontejnerů
   * `docker ps -a` - seznam VŠECH kontejnerů (tedy i zastavených)
-    * `alias dckrp-ls='sudo docker ps -a --format "table {{.ID}}\t{{.Names}}\t{{.Status}}\t{{.Ports}}"`
+    * `alias dckrp-ls='docker ps -a --format "table {{.ID}}\t{{.Names}}\t{{.Status}}\t{{.Ports}}"`
       > patří třeba do `.bashrc` jako quick alias s nějakým hezkým formátováním a změnou výstupu pro standartní `docker ps -a`
 * images:
-  * 'docker image ls' - seznam všech image v systému
+  * `docker image ls` - seznam všech image v systému
 * ostatní:
   * `docker <image|container|volume|network> ls` - seznam
-  * `docker <image|container|volume|network> inspect <name*>` - inspekce
+  * `docker <image|container|volume|network> inspect <name>` - inspekce
   * `docker system df` - statistiky dockeru
-
-> `*` wildcard working 😄
 
 ## Logy
 
@@ -24,6 +22,8 @@ Rychlý `docker` commands cheatsheet.
   * `docker logs -f <container-name> 1>/dev/null`
 * access.log:
   * `docker logs -f <container-name> 2>/dev/null`
+
+> Záleží na tom, kam aplikace loguje (stdout vs stderr).
 
 ## Statistiky a metriky
 
@@ -41,19 +41,27 @@ Následujícím příkazem "vstoupíme" do běžícího kontejneru k případné
 
 > Pokud v daném kontejneru není k dispozici `/bin/bash` tak můžeme využít klasický `sh` (=shell)
 
-> Pozor, kontejnery jsou stateless = provedené změn **nepřežijí** restart kontejneru!
+> Pozor, kontejnery jsou stateless = provedené změny standartně **nepřežijí** restart kontejneru! Persistentní změny nutno přes volumes.
+
+## Handy
+
+* `docker cp <container>:/path ./` kopírování z/do (dle pořadí) kontejneru.
 
 ## BusyBox
 
-> Jedná se o jednoduchý image, který poskytuje mnoho basic toolů pro debug, například komunikace mezi kontejnery na stejné síti apod. (curl třeba)
+> Jedná se o jednoduché image, které poskytují mnoho basic toolů pro debug, například komunikace mezi kontejnery na stejné síti apod.
 
-`docker run -it --rm busybox`
+* `docker run -it --rm busybox`
+* `docker run -it --rm alpine sh`
 
 ## Danger zone
 
 Následující příkazy mohou (MAJÍ!!!) destruktivní charakter. Čistí systém od **nepoužívaných** věcí:
 * `docker image prune`
+  * `docker image prune -a` - agresivnější varianta
 * `docker container prune`
-* `docker volume prune` - **VYSOCE NEBEZPEČNÉ !!!**
 * `docker network prune`
 * `docker builder prune`
+* `docker volume prune` - **VYSOCE NEBEZPEČNÉ !!!**
+* `docker system prune` - **VYSOCE NEBEZPEČNÉ !!! ^10000** protože čistí **vše** výše uvedené.
+
