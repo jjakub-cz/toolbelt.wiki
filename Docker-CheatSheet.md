@@ -25,6 +25,17 @@ Rychlý `docker` commands cheatsheet.
 
 > Záleží na tom, kam aplikace loguje (stdout vs stderr).
 
+## Composing
+
+Zpravidla provoz docker kontejnerů je řízen pres `compose` soubory. Zde výčet toho nejrelevantnějšího.
+
+> Vycházíme z předpokladu, že jsme v konzoli nanavigováni do adresáře s odpovídajícím _compose stackem_.
+
+* `docker compose up -d` - start
+  * `--force-recreate` - vynutí rebuild celého stacku
+* `docker compose down` - stop
+
+
 ## Statistiky a metriky
 
 * overall nad kontejnerem:
