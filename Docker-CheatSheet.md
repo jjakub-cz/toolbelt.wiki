@@ -34,6 +34,10 @@ Zpravidla provoz docker kontejnerů je řízen pres `compose` soubory. Zde výč
 * `docker compose up -d` - start
   * `--force-recreate` - vynutí rebuild celého stacku
 * `docker compose down` - stop
+* `docker compose ps` - obdoba výše uvedeného (běžící kontejnery), ale pouze na základě _compose stacku_
+* `docker compose logs -f` - opět, pouze logy ALE celého _compose stacku_
+  * `--tail 200`
+* `docker compose config` - print finálního _compose stacku_ po aplikaci `.env`, rozbalení anchor/extends atd.
 
 
 ## Statistiky a metriky
