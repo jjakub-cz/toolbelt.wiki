@@ -25,9 +25,7 @@ Rychlý `docker` commands cheatsheet.
 
 > Záleží na tom, kam aplikace loguje (stdout vs stderr).
 
-### Exit code / restart loop / Out Of Memory
-
-**Exit code**
+### Exit code
 
 `docker inspect -f '{{.State.ExitCode}}' <container-name>`
 
@@ -39,7 +37,7 @@ Rychlý `docker` commands cheatsheet.
 * `137` = SIGKILL (často OOM kill, ale může být i ruční kill)
 * `139` = segfault
 
-**Restart loop**
+### Restart loop
 
 * pohled přes _compose stack_
   ```bash
@@ -52,7 +50,7 @@ Rychlý `docker` commands cheatsheet.
   docker inspect -f '{{.State.Status}} {{.RestartCount}} {{.State.ExitCode}}' <container>
   ```
 
-**OOM (Out Of Memory)**
+### OOM (Out Of Memory)
 
 ```bash
 docker inspect -f '{{.State.OOMKilled}}' <container>
