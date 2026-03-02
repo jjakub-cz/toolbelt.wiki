@@ -14,6 +14,20 @@ Rychlý `docker` commands cheatsheet.
   * `docker <image|container|volume|network> inspect <name>` - inspekce
   * `docker system df` - statistiky dockeru
 
+### `docker run`
+
+```bash
+docker run -it -d -p 8080:80 --name nginx nginx:latest
+```
+
+Co znamenají jednotlivé parametry
+* `-it` - interactive, resp.:
+  * `-i` - interactive
+  * `-t` - přístup k TTY (_konzoli_)
+  * `-d` - detached
+  * `-p` - port
+  * `--name` název pro kontejner
+
 ## Logy
 
 * kompletní logy z kontejneru:
@@ -102,15 +116,7 @@ Následujícím příkazem "vstoupíme" do běžícího kontejneru k případné
 
 * `docker run -it --rm busybox`
 * `docker run -it --rm alpine sh`
-* `docker run -it -d -p 8080:80 --name nginx nginx:latest`
 
-Co znamenají jednotlivé parametry
-* `-it` - interactive, resp.:
-  * `-i` - interactive
-  * `-t` - přístup k TTY (_konzoli_)
-  * `-d` - detached
-  * `-p` - port
-  * `--name` název pro kontejner
 
 ## Danger zone
 
