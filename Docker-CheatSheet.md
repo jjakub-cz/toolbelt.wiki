@@ -87,6 +87,26 @@ Zpravidla provoz docker kontejnerů je řízen pres `compose` soubory. Zde výč
   * `--tail 200`
 * `docker compose config` - print finálního _compose stacku_ po aplikaci `.env`, rozbalení anchor/extends atd.
 
+## Docker a sítě
+
+* bridge = default, NAT
+* host = dostane IP hosta, žádný NAT
+* none = nic
+
+```bash
+docker network inspect <nazev_site>
+docker network create my_network
+
+# nebo s vlastní konfigurací IP
+docker network create \
+  --driver bridge \
+  --subnet 172.30.0.0/16 \
+  --gateway 172.30.0.1 \
+  my_network
+
+docker run -d --network my_network nginx
+docker network connect my_network container_name
+```
 
 ## Statistiky a metriky
 
