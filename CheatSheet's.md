@@ -1,0 +1,1 @@
+Různé CheatSheet-y s basic věcmi 🙂 
