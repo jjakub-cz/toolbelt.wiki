@@ -149,3 +149,37 @@ Následující příkazy mohou (MAJÍ!!!) destruktivní charakter. Čistí syst�
 * `docker volume prune` - **VYSOCE NEBEZPEČNÉ !!!**
 * `docker system prune` - **VYSOCE NEBEZPEČNÉ !!! ^10000** protože čistí **vše** výše uvedené.
 
+---
+
+## Handy výpis
+
+```bash
+dckrp_ls() {
+  docker ps -aq \
+  | xargs docker inspect \
+  | jq -r '
+    ["ID","Name","Status","Ports","ComposeFiles"],
+    (.[] | [
+      .Id[0:12],
+      .Name[1:],
+      .State.Status,
+      (
+        (.NetworkSettings.Ports // {}) as $p
+        | if ($p|length) == 0 then "-"
+          else ($p | to_entries
+                | map(
+                    if (.value == null) then "\(.key)->-"
+                    else "\(.key)->\(.value | map(.HostPort) | join(","))"
+                    end
+                  )
+                | join(",")
+               )
+          end
+      ),
+      (.Config.Labels["com.docker.compose.project.config_files"] // "-")
+    ]) | @tsv
+  ' \
+  | awk 'NR==1{print; next} {print | "sort -k2,2"}' \
+  | column -t -s $'\t'
+}
+```
