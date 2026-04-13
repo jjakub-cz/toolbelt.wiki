@@ -1,6 +1,6 @@
 Rychlý `docker` commands cheatsheet.
 
-## Basic
+# Basic
 
 * kontejnery:
   * `docker ps` - seznam POUZE běžících kontejnerů
@@ -14,7 +14,7 @@ Rychlý `docker` commands cheatsheet.
   * `docker <image|container|volume|network> inspect <name>` - inspekce
   * `docker system df` - statistiky dockeru
 
-### `docker run`
+## `docker run`
 
 ```bash
 docker run -it -d -p 8080:80 --name nginx nginx:latest
@@ -28,7 +28,7 @@ Co znamenají jednotlivé parametry
   * `-p` - port
   * `--name` název pro kontejner
 
-## Logy
+# Logy
 
 * kompletní logy z kontejneru:
   * `docker logs <container-name>` nebo alternativně s `-f` (=follow) `docker logs -f <container-name>`
@@ -39,7 +39,7 @@ Co znamenají jednotlivé parametry
 
 > Záleží na tom, kam aplikace loguje (stdout vs stderr).
 
-### Exit code
+## Exit code
 
 `docker inspect -f '{{.State.ExitCode}}' <container-name>`
 
@@ -51,7 +51,7 @@ Co znamenají jednotlivé parametry
 * `137` = SIGKILL (často OOM kill, ale může být i ruční kill)
 * `139` = segfault
 
-### Restart loop
+## Restart loop
 
 * pohled přes _compose stack_
   ```bash
@@ -64,7 +64,7 @@ Co znamenají jednotlivé parametry
   docker inspect -f '{{.State.Status}} {{.RestartCount}} {{.State.ExitCode}}' <container>
   ```
 
-### OOM (Out Of Memory)
+## OOM (Out Of Memory)
 
 ```bash
 docker inspect -f '{{.State.OOMKilled}}' <container>
@@ -73,7 +73,7 @@ docker inspect -f '{{.State.OOMKilled}}' <container>
 Často pak `ExitCode 137` + `OOMKilled true`. Prověřit limity pro kontejner a logy.
 
 
-## Composing
+# Composing
 
 Zpravidla provoz docker kontejnerů je řízen pres `compose` soubory. Zde výčet toho nejrelevantnějšího.
 
@@ -87,7 +87,7 @@ Zpravidla provoz docker kontejnerů je řízen pres `compose` soubory. Zde výč
   * `--tail 200`
 * `docker compose config` - print finálního _compose stacku_ po aplikaci `.env`, rozbalení anchor/extends atd.
 
-## Docker a sítě
+# Docker a sítě
 
 * bridge = default, NAT
 * host = dostane IP hosta, žádný NAT
@@ -108,7 +108,7 @@ docker run -d --network my_network nginx
 docker network connect my_network container_name
 ```
 
-## Statistiky a metriky
+# Statistiky a metriky
 
 * overall nad kontejnerem:
   * `docker stats <container-name>`
@@ -116,7 +116,7 @@ docker network connect my_network container_name
   * `watch -n1 "docker exec <container-name> cat /sys/fs/cgroup/memory.stat"`
   * `watch -n1 "docker exec <container-name> cat /sys/fs/cgroup/cpu.stat"`
 
-## Inside kontejner
+# Inside kontejner
 
 Následujícím příkazem "vstoupíme" do běžícího kontejneru k případné inspekci "vnitřku":
 
@@ -126,11 +126,11 @@ Následujícím příkazem "vstoupíme" do běžícího kontejneru k případné
 
 > Pozor, kontejnery jsou stateless = provedené změny standartně **nepřežijí** restart kontejneru! Persistentní změny nutno přes volumes.
 
-## Handy
+# Handy
 
 * `docker cp <container>:/path ./` kopírování z/do (dle pořadí) kontejneru.
 
-## BusyBox
+# BusyBox
 
 > Jedná se o jednoduché image, které poskytují mnoho basic toolů pro debug, například komunikace mezi kontejnery na stejné síti apod.
 
@@ -138,7 +138,7 @@ Následujícím příkazem "vstoupíme" do běžícího kontejneru k případné
 * `docker run -it --rm alpine sh`
 
 
-## Danger zone
+# Danger zone
 
 Následující příkazy mohou (MAJÍ!!!) destruktivní charakter. Čistí systém od **nepoužívaných** věcí:
 * `docker image prune`
@@ -151,7 +151,7 @@ Následující příkazy mohou (MAJÍ!!!) destruktivní charakter. Čistí syst�
 
 ---
 
-## Handy výpis
+# Handy výpis
 
 ```bash
 dckrp_ls() {
