@@ -1,12 +1,11 @@
-# GitLab CheatSheet
 
-Globální konfigurace leží v `/etc/gitlab/gitlab.rb`.
+Globální konfigurace typicky leží v `/etc/gitlab/gitlab.rb`.
 > Reload konfigurace pak pomocí `gitlab-ctl reconfigure`
 
 GitLab runners a jejich konfigurace pak patří do `/etc/gitlab-runner/config.toml`.
 > Reload runner konfigurací pak pomocí `systemctl restart gitlab-runner`
 
-## GitLab runners
+# GitLab runners
 
 Typická konfigurace na serveru pro dva runnery může vypadat například takto:
 
