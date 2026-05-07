@@ -60,3 +60,37 @@ shutdown_timeout = 0
     shm_size = 0
     volumes = ["/cache", "/var/run/docker.sock:/var/run/docker.sock"]
 ```
+
+# GitHub to GitLab sync
+
+**První**
+```bash
+git clone --mirror git@github.com:org/repo.git
+cd repo.git
+git remote add gitlab git@gitlab.internal:group/repo.git
+git push --mirror gitlab
+```
+
+**Opakovaný sync**
+```bash
+git remote update --prune
+git push --mirror gitlab
+```
+
+**Nebo simple skriptem**
+```bash
+#!/bin/bash
+set -euo pipefail
+
+WORKDIR="/srv/git-mirrors/repo.git"
+GITHUB_URL="git@github.com:org/repo.git"
+GITLAB_URL="git@gitlab.internal:group/repo.git"
+
+if [ ! -d "$WORKDIR" ]; then
+  git clone --mirror "$GITHUB_URL" "$WORKDIR"
+fi
+
+cd "$WORKDIR"
+git remote update --prune
+git push --mirror "$GITLAB_URL"
+```
