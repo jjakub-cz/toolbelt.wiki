@@ -39,6 +39,12 @@ Co znamenají jednotlivé parametry
 
 > Záleží na tom, kam aplikace loguje (stdout vs stderr).
 
+## Systémové logy dockeru
+
+```bash
+journalctl -u docker -f
+```
+
 ## Exit code
 
 `docker inspect -f '{{.State.ExitCode}}' <container-name>`
